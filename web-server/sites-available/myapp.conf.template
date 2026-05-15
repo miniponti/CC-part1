@@ -1,0 +1,14 @@
+<VirtualHost *:${APACHE_PORT}>
+    ServerName ${SERVER_NAME}
+    ServerAdmin webmaster@${SERVER_NAME}
+    DocumentRoot /var/www/html
+
+    <Directory /var/www/html>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog  /var/log/apache2/myapp_error.log
+    CustomLog /var/log/apache2/myapp_access.log combined
+</VirtualHost>
